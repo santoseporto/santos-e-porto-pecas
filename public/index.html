@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santos &amp; Porto · Portal Técnico de Peças</title>
+  <meta name="description" content="Catálogo técnico de peças para empilhadeiras, plataformas elevatórias e movimentação de cargas. Grupo Santos & Porto — São José dos Campos." />
+  <link rel="icon" type="image/png" href="/brand/favicon-santos-e-porto.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Corporate Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="utility-dot"></span>
+        <span><strong>Grupo Santos &amp; Porto</strong> · Peças Originais &amp; Multimarcas</span>
+        <span class="utility-sep">•</span>
+        <span class="hide-sm" id="utilityAddress">São José dos Campos – SP</span>
+        <span class="utility-sep hide-sm">•</span>
+        <span class="hide-sm" id="utilityPhone">(12) 3908-5555</span>
+      </div>
+      <div class="utility-right">
+        <button id="btnAdminToggle" class="adm-pill" type="button" title="Acessar painel administrativo para editar preços e peças">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="admToggleLabel">Modo ADM</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-lockup" id="btnHome" aria-label="Santos & Porto Portal de Peças">
+        <img src="/brand/logo-santos-e-porto.png" alt="Santos & Porto" class="brand-logo" />
+        <span class="brand-divider"></span>
+        <span class="brand-sub">PEÇAS<br/><small>CATÁLOGO B2B</small></span>
+      </a>
+
+      <div class="search-shell">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="globalSearch"
+          type="search"
+          placeholder="Buscar por código SP, referência OEM, peça, marca ou modelo (ex: 490B, K21, Hangcha)..."
+          autocomplete="off"
+        />
+        <button id="btnClearSearch" class="search-clear hidden" type="button" aria-label="Limpar busca">×</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnPasteList" class="btn btn-outline" type="button" title="Colar vários códigos de uma vez">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          <span class="hide-md">Colar Lista</span>
+        </button>
+
+        <a id="headerWhatsappLink" href="https://wa.me/5512991698679" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp hide-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Z"/></svg>
+          <span class="hide-lg">WhatsApp</span>
+        </a>
+
+        <button id="btnOpenQuote" class="btn btn-primary quote-btn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Orçamento</span>
+          <span id="quoteBadge" class="quote-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Command Ribbon (Visible only in ADM Mode) -->
+  <section id="adminBar" class="admin-bar hidden" aria-label="Painel Administrativo">
+    <div class="container admin-bar-inner">
+      <div class="admin-status">
+        <span class="adm-live-badge">MODO ADM ATIVO</span>
+        <div class="admin-kpis">
+          <span>Peças: <strong id="admKpiCount">0</strong></span>
+          <span>Margem Média: <strong id="admKpiMargin">0%</strong></span>
+          <span>Preços Públicos: <strong id="admKpiPublic">Visíveis</strong></span>
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button id="btnAdmNewPart" class="btn btn-amber btn-sm" type="button">+ Nova Peça</button>
+        <button id="btnAdmBulkMarkup" class="btn btn-adm-ghost btn-sm" type="button">% Reajuste em Massa</button>
+        <button id="btnAdmImportExport" class="btn btn-adm-ghost btn-sm" type="button">Importar / Exportar CSV</button>
+        <button id="btnAdmSettings" class="btn btn-adm-ghost btn-sm" type="button">Configurações</button>
+        <button id="btnAdmExit" class="btn btn-danger-ghost btn-sm" type="button">Sair ADM</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Workspace -->
+  <div class="container workspace">
+    <!-- Left Sidebar (Distinct layout vs CTS Silva) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-header">
+          <h2>Famílias de Peças</h2>
+          <button id="btnCloseSidebar" class="icon-btn show-mobile" type="button">×</button>
+        </div>
+        <nav id="categoryList" class="category-nav" aria-label="Categorias de peças"></nav>
+      </div>
+
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">Filtros Técnicos</h3>
+        <div class="filter-group">
+          <label for="brandFilter">Marca / Fabricante</label>
+          <select id="brandFilter" class="select-input">
+            <option value="all">Todas as marcas</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="inStockOnly" />
+            <span>Apenas pronta entrega</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sidebar-card sidebar-support">
+        <div class="support-badge">ATENDIMENTO TÉCNICO</div>
+        <h4>Não encontrou o código?</h4>
+        <p>Envie a foto da plaqueta da empilhadeira ou o código OEM pelo WhatsApp que nossa equipe identifica a peça exata.</p>
+        <a id="sidebarWhatsappLink" href="https://wa.me/5512991698679" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-full">
+          Falar com Balcão de Peças
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="catalog-stage">
+      <!-- Industrial Banner -->
+      <section class="hero-strip">
+        <div class="hero-content">
+          <span class="hero-eyebrow">ALMOXARIFADO TÉCNICO · ENVIO PARA TODO O BRASIL</span>
+          <h1>Peças de Reposição para Empilhadeiras e Equipamentos</h1>
+          <p>Consulte especificações técnicas, códigos OEM equivalentes e monte seu orçamento direto com a <strong>Santos &amp; Porto</strong>.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <strong id="heroTotalParts">32</strong>
+            <span>Itens no Catálogo</span>
+          </div>
+          <div class="metric-box">
+            <strong>14</strong>
+            <span>Famílias Técnicas</span>
+          </div>
+          <div class="metric-box">
+            <strong>24h</strong>
+            <span>Despacho Ágil</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Machine Brand Filter Bar -->
+      <div class="quick-brands" id="quickBrandBar" role="group" aria-label="Filtro rápido por linha de empilhadeira">
+        <button type="button" class="qbrand-btn active" data-qbrand="all">Todas as Linhas</button>
+        <button type="button" class="qbrand-btn" data-qbrand="hangcha">Hangcha</button>
+        <button type="button" class="qbrand-btn" data-qbrand="toyota">Toyota</button>
+        <button type="button" class="qbrand-btn" data-qbrand="hyster">Hyster / Yale</button>
+        <button type="button" class="qbrand-btn" data-qbrand="heli">Heli</button>
+        <button type="button" class="qbrand-btn" data-qbrand="linde">Linde / Still</button>
+        <button type="button" class="qbrand-btn" data-qbrand="clark">Clark</button>
+        <button type="button" class="qbrand-btn" data-qbrand="litio">Elétricas &amp; Lítio</button>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="catalog-toolbar">
+        <div class="toolbar-left">
+          <button id="btnMobileFilters" class="btn btn-outline btn-sm show-mobile" type="button">☰ Categorias</button>
+          <div class="result-summary">
+            <strong id="resultCount">0</strong> peças encontradas
+            <span id="activeCategoryPill" class="active-filter-pill hidden"></span>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <select id="sortSelect" class="select-input select-sm" aria-label="Ordenar peças">
+            <option value="relevance">Ordenar: Padrão</option>
+            <option value="price_asc">Menor preço</option>
+            <option value="price_desc">Maior preço</option>
+            <option value="name_asc">Nome (A–Z)</option>
+            <option value="sku_asc">Código (A–Z)</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="Modo de visualização">
+            <button id="btnViewGrid" class="view-btn active" type="button" title="Visualização em Grade">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button id="btnViewTable" class="view-btn" type="button" title="Tabela Técnica (Edição rápida no Modo ADM)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parts Container -->
+      <div id="catalogContainer" class="catalog-grid"></div>
+
+      <!-- Pagination Bar -->
+      <div id="paginationBar" class="pagination-bar hidden"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <h3>Nenhuma peça encontrada com esse filtro</h3>
+        <p>Tente buscar pelo código OEM parcial, limpe os filtros ou envie o código pelo WhatsApp.</p>
+        <button id="btnResetFilters" class="btn btn-primary" type="button">Mostrar todas as peças</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/brand/logo-santos-e-porto.png" alt="Santos & Porto" class="footer-logo" />
+        <p id="footerAddress">Matriz: R. Vinte e Um de Abril, 303 - Eugênio de Melo, São José dos Campos - SP, 12247-100</p>
+      </div>
+      <div class="footer-meta">
+        <p>Central de Peças: <strong id="footerPhone">(12) 3908-5555</strong> · WhatsApp: <strong id="footerWhatsapp">(12) 99169-8679</strong></p>
+        <p class="copyright">© 2026 Grupo Santos &amp; Porto · Soluções em Logística e Movimentação de Cargas.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop hidden"></div>
+
+  <!-- 1. Part Technical Detail Modal -->
+  <div id="partDetailModal" class="modal modal-lg hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <div>
+        <span id="detailSku" class="sku-chip">SP-000</span>
+        <span id="detailCategory" class="cat-chip">Categoria</span>
+      </div>
+      <button class="icon-btn modal-close" data-close type="button" aria-label="Fechar">×</button>
+    </div>
+    <div class="modal-body detail-layout" id="detailBody"></div>
+  </div>
+
+  <!-- 2. Paste Bulk List Modal -->
+  <div id="pasteListModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3>Colar Lista de Peças para Orçamento</h3>
+      <button class="icon-btn modal-close" data-close type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted-text">Cole códigos SP ou códigos OEM (um por linha). Opcionalmente informe a quantidade separada por espaço, ponto-e-vírgula ou vírgula.</p>
+      <textarea id="pasteListInput" class="textarea-input mono" rows="7" placeholder="SP-FLT-AR490 4&#10;490B-42000; 2&#10;BL634 6&#10;P822768 3"></textarea>
+      <div id="pastePreview" class="paste-preview hidden"></div>
+      <div class="modal-footer">
+        <button id="btnProcessPaste" class="btn btn-outline" type="button">Localizar Códigos</button>
+        <button id="btnAddPastedToQuote" class="btn btn-primary hidden" type="button">Adicionar Encontradas ao Orçamento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ADM Login Modal -->
+  <div id="admLoginModal" class="modal modal-sm hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3>Acesso ao Modo ADM</h3>
+      <button class="icon-btn modal-close" data-close type="button">×</button>
+    </div>
+    <form id="admLoginForm" class="modal-body">
+      <p class="muted-text">Digite a senha administrativa para alterar valores de revenda, margens, fotos e especificações da Santos &amp; Porto.</p>
+      <div class="form-group">
+        <label for="admPinInput">Senha ADM</label>
+        <input id="admPinInput" type="password" class="text-input" placeholder="Digite a senha administrativa" required />
+      </div>
+      <div id="admLoginError" class="error-banner hidden">Senha incorreta. Tente novamente.</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Entrar no Modo ADM</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 4. ADM Create / Edit Part Modal -->
+  <div id="partEditorModal" class="modal modal-lg hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3 id="partEditorTitle">Editar Peça</h3>
+      <button class="icon-btn modal-close" data-close type="button">×</button>
+    </div>
+    <form id="partEditorForm" class="modal-body">
+      <input type="hidden" id="editPartId" />
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="editSku">Código Santos &amp; Porto (SKU) *</label>
+          <input id="editSku" type="text" class="text-input mono" required placeholder="Ex: SP-MOT-490B" />
+        </div>
+        <div class="form-group">
+          <label for="editCategory">Família / Categoria *</label>
+          <select id="editCategory" class="select-input" required></select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="editName">Descrição / Nome da Peça *</label>
+        <input id="editName" type="text" class="text-input" required placeholder="Ex: Bomba D'Água Completa Motor Xinchai 490B" />
+      </div>
+
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label for="editBrand">Marca / Fabricante</label>
+          <input id="editBrand" type="text" class="text-input" placeholder="Ex: Hangcha / OEM" />
+        </div>
+        <div class="form-group">
+          <label for="editStock">Estoque</label>
+          <input id="editStock" type="number" min="0" step="1" class="text-input" value="1" />
+        </div>
+        <div class="form-group">
+          <label for="editUnit">Unidade</label>
+          <input id="editUnit" type="text" class="text-input" value="UN" placeholder="UN, KT, JG, PR, MT" />
+        </div>
+      </div>
+
+      <!-- Pricing Calculator Box -->
+      <div class="pricing-box">
+        <div class="pricing-box-title">Precificação &amp; Revenda Santos &amp; Porto</div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="editCostPrice">Custo Fornecedor (R$)</label>
+            <input id="editCostPrice" type="number" min="0" step="0.01" class="text-input mono" value="0.00" />
+          </div>
+          <div class="form-group">
+            <label for="editMarginPct">Margem / Markup (%)</label>
+            <input id="editMarginPct" type="number" step="0.1" class="text-input mono" value="35" />
+          </div>
+          <div class="form-group">
+            <label for="editSalePrice">Preço de Venda (R$) *</label>
+            <input id="editSalePrice" type="number" min="0" step="0.01" class="text-input mono sale-highlight" required value="0.00" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="editOemCodes">Códigos OEM / Equivalentes (separados por vírgula)</label>
+          <input id="editOemCodes" type="text" class="text-input mono" placeholder="490B-42000, XC-490-BI" />
+        </div>
+        <div class="form-group">
+          <label for="editModels">Equipamentos / Modelos Compatíveis (separados por vírgula)</label>
+          <input id="editModels" type="text" class="text-input" placeholder="Hangcha CPCD25, Toyota 8FG25" />
+        </div>
+      </div>
+
+      <!-- Photo Upload / URL -->
+      <div class="form-group">
+        <label>Imagem da Peça (URL ou Upload do Computador)</label>
+        <div class="image-upload-row">
+          <input id="editImageUrl" type="text" class="text-input" placeholder="https://... ou /uploads/foto.jpg" />
+          <label class="btn btn-outline btn-sm upload-trigger">
+            Enviar Foto
+            <input id="editImageFile" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div id="editImagePreview" class="edit-image-preview hidden"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="editDescription">Descrição Técnica Resumida</label>
+        <textarea id="editDescription" class="textarea-input" rows="2"></textarea>
+      </div>
+
+      <!-- Dynamic Technical Specs Editor -->
+      <div class="form-group">
+        <div class="specs-header-row">
+          <label>Especificações Técnicas (Ficha Técnica)</label>
+          <button id="btnAddSpecRow" class="btn btn-outline btn-xs" type="button">+ Adicionar Especificação</button>
+        </div>
+        <div id="specsEditorList" class="specs-editor-list"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnDeletePart" type="button" class="btn btn-danger-ghost hidden">Excluir Peça</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-outline" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 5. ADM Bulk Markup Modal -->
+  <div id="bulkMarkupModal" class="modal modal-sm hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3>Reajuste de Preços em Massa (%)</h3>
+      <button class="icon-btn modal-close" data-close type="button">×</button>
+    </div>
+    <form id="bulkMarkupForm" class="modal-body">
+      <p class="muted-text">Aplique um reajuste percentual de revenda no catálogo inteiro ou em uma família específica.</p>
+      <div class="form-group">
+        <label for="bulkCategory">Aplicar em</label>
+        <select id="bulkCategory" class="select-input"></select>
+      </div>
+      <div class="form-group">
+        <label for="bulkMode">Tipo de cálculo</label>
+        <select id="bulkMode" class="select-input">
+          <option value="markup_from_cost">Definir margem % sobre o Custo Fornecedor</option>
+          <option value="adjust_sale">Aumentar / Reduzir % sobre o Preço de Venda atual</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="bulkPercent">Percentual (%)</label>
+        <input id="bulkPercent" type="number" step="0.5" class="text-input mono" value="35" required />
+        <small class="hint-text">Use valores positivos para aumento/margem (ex: <code>35</code> ou <code>10</code>) ou negativos para desconto (ex: <code>-5</code>).</small>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-amber">Aplicar Reajuste</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 6. ADM Import / Export Modal -->
+  <div id="importExportModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3>Importar / Exportar Catálogo (CSV &amp; JSON)</h3>
+      <button class="icon-btn modal-close" data-close type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="import-export-grid">
+        <div class="ie-card">
+          <h4>Exportar Catálogo Atual</h4>
+          <p class="muted-text">Baixe todas as peças, especificações, imagens e preços atualizados da Santos &amp; Porto.</p>
+          <div class="ie-buttons">
+            <button id="btnExportCsv" class="btn btn-outline btn-sm" type="button">Baixar Planilha CSV</button>
+            <button id="btnExportJson" class="btn btn-outline btn-sm" type="button">Baixar Backup JSON</button>
+          </div>
+        </div>
+
+        <div class="ie-card">
+          <h4>Importar Peças em Lote</h4>
+          <p class="muted-text">Suba um arquivo <strong>.CSV</strong> ou <strong>.JSON</strong> com colunas: <code>sku;name;category;brand;costPrice;salePrice;stock;oemCodes;models;imageUrl;description</code></p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="importMargin">Aplicar margem % automática sobre custo</label>
+              <input id="importMargin" type="number" step="0.5" class="text-input mono" value="35" />
+            </div>
+            <div class="form-group">
+              <label for="importMode">Modo de importação</label>
+              <select id="importMode" class="select-input">
+                <option value="merge">Mesclar (atualiza SKUs existentes e adiciona novos)</option>
+                <option value="replace">Substituir catálogo inteiro</option>
+              </select>
+            </div>
+          </div>
+          <div class="ie-buttons">
+            <label class="btn btn-primary btn-sm upload-trigger">
+              Selecionar Arquivo CSV / JSON
+              <input id="importFileInput" type="file" accept=".csv,.json,text/csv,application/json" hidden />
+            </label>
+            <button id="btnDownloadCsvTemplate" class="btn btn-outline btn-sm" type="button">Baixar Modelo CSV</button>
+          </div>
+          <div id="importFeedback" class="import-feedback hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ADM Settings Modal -->
+  <div id="admSettingsModal" class="modal modal-sm hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3>Configurações do Portal ADM</h3>
+      <button class="icon-btn modal-close" data-close type="button">×</button>
+    </div>
+    <form id="admSettingsForm" class="modal-body">
+      <div class="form-group">
+        <label for="setWhatsapp">WhatsApp para Orçamentos (somente números com 55)</label>
+        <input id="setWhatsapp" type="text" class="text-input mono" />
+      </div>
+      <div class="form-group">
+        <label for="setWhatsappDisplay">WhatsApp Exibido no Site</label>
+        <input id="setWhatsappDisplay" type="text" class="text-input" />
+      </div>
+      <div class="form-group">
+        <label for="setDefaultMargin">Margem Padrão de Revenda (%)</label>
+        <input id="setDefaultMargin" type="number" step="0.5" class="text-input mono" />
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="setShowPrices" />
+          <span>Exibir preços de venda publicamente para clientes</span>
+        </label>
+      </div>
+      <div class="form-group">
+        <label for="setAdminPin">Nova Senha do Modo ADM</label>
+        <input id="setAdminPin" type="text" class="text-input mono" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Slide-Over Quote Cart Drawer -->
+  <aside id="quoteDrawer" class="quote-drawer hidden" aria-label="Carrinho de Orçamento">
+    <div class="drawer-header">
+      <div>
+        <h3>Meu Orçamento</h3>
+        <small id="drawerSubtitle">0 itens selecionados</small>
+      </div>
+      <button id="btnCloseQuote" class="icon-btn" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div id="quoteItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="quote-client-fields">
+        <input id="quoteClientName" type="text" class="text-input input-sm" placeholder="Seu nome ou empresa (opcional)" />
+        <input id="quoteClientDoc" type="text" class="text-input input-sm" placeholder="CNPJ / Modelo da empilhadeira (opcional)" />
+      </div>
+      <div class="quote-total-row">
+        <span>Total Estimado</span>
+        <strong id="quoteTotalValue">R$ 0,00</strong>
+      </div>
+      <div class="drawer-actions">
+        <button id="btnSendWhatsappQuote" class="btn btn-whatsapp btn-full" type="button">
+          Enviar Orçamento pelo WhatsApp
+        </button>
+        <div class="drawer-sub-actions">
+          <button id="btnPrintQuote" class="btn btn-outline btn-sm" type="button">Imprimir / PDF</button>
+          <button id="btnClearQuote" class="btn btn-danger-ghost btn-sm" type="button">Limpar Lista</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
